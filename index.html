@@ -1,27 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>GSEB 2027 Board Exam Timer — PCM + Computer</title>
+  <title>GSEB HSC 2027 — Precision Board Countdown | AvoCraft Technologies</title>
   <style>
     :root {
-      --bg: #090b10;
-      --surface: #121622;
-      --surface-2: #181e2e;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f3f5f9;
-      --muted: #9aa4b8;
-      --accent: #3b82f6;
-      --accent-glow: rgba(59, 130, 246, 0.25);
-      --danger: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.14);
-      --warn: #f59e0b;
-      --warn-bg: rgba(245, 158, 11, 0.14);
-      --success: #10b981;
-      --success-bg: rgba(16, 185, 129, 0.14);
-      --radius: 16px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --bg: #0a0a0b;
+      --bg-elevated: #111113;
+      --bg-subtle: #18181b;
+      --ink: #f4f4f5;
+      --ink-muted: #8e8e93;
+      --ink-faint: #52525b;
+      --line: #232327;
+      --line-strong: #34343a;
+      --accent: #ff4d00;
+      --accent-soft: rgba(255, 77, 0, 0.12);
+      --danger: #e5484d;
+      --danger-soft: rgba(229, 72, 77, 0.12);
+      --ok: #30a46c;
+      --ok-soft: rgba(48, 164, 108, 0.12);
+      --warn: #e5a00d;
+      --warn-soft: rgba(229, 160, 13, 0.12);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f5f2;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #eceae4;
+      --ink: #111111;
+      --ink-muted: #5c5c60;
+      --ink-faint: #8a8a90;
+      --line: #dfddd6;
+      --line-strong: #c7c4bc;
+      --accent: #e03e00;
+      --accent-soft: rgba(224, 62, 0, 0.09);
+      --danger: #c62828;
+      --danger-soft: rgba(198, 40, 40, 0.09);
+      --ok: #1b7f4d;
+      --ok-soft: rgba(27, 127, 77, 0.1);
+      --warn: #b4690e;
+      --warn-soft: rgba(180, 105, 14, 0.1);
     }
 
     * {
@@ -33,935 +54,1287 @@
 
     html, body {
       min-height: 100%;
-      background: radial-gradient(circle at top right, #141c33 0%, var(--bg) 52%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      line-height: 1.5;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
       overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .container {
-      width: 100%;
-      max-width: 1180px;
+    /* Shell */
+    .shell {
+      max-width: 1280px;
       margin: 0 auto;
-      padding: clamp(14px, 3vw, 28px);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      gap: clamp(14px, 2.5vw, 22px);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
     }
 
     /* Header */
-    .topbar {
+    .header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      padding: 16px clamp(16px, 3vw, 32px);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
-    .brand {
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .status-mark {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .title-block {
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
 
-    .brand h1 {
-      font-size: clamp(1.05rem, 2.6vw, 1.35rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .title-block h1 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
 
-    .brand span {
-      font-size: 0.8rem;
-      color: var(--muted);
+    .title-block span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
-    .top-actions {
+    .header-right {
       display: flex;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .ist-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      font-variant-numeric: tabular-nums;
     }
 
     .btn {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 10px 14px;
-      min-height: 42px;
-      border-radius: 10px;
+      background: var(--bg-elevated);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      min-height: 36px;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .btn:hover {
-      background: #20283d;
-      border-color: rgba(255, 255, 255, 0.18);
+      background: var(--bg-subtle);
+      border-color: var(--ink-muted);
     }
 
-    .btn:active {
-      transform: scale(0.97);
+    .btn-accent {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
     }
 
-    .btn-primary {
+    .btn-accent:hover {
       background: var(--accent);
-      border-color: transparent;
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: #2563eb;
-    }
-
-    /* Awareness Ticker */
-    .ticker {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(59, 130, 246, 0.08));
-      border: 1px solid rgba(245, 158, 11, 0.28);
-      border-radius: 12px;
-      font-size: clamp(0.84rem, 2vw, 0.94rem);
-    }
-
-    .ticker-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--warn);
-      box-shadow: 0 0 10px var(--warn);
-      flex-shrink: 0;
-      animation: pulse 1.8s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-
-    /* Hero Countdown */
-    .hero {
-      background: linear-gradient(145deg, #13192b 0%, #0e1320 100%);
-      border: 1px solid rgba(59, 130, 246, 0.25);
-      box-shadow: var(--shadow), 0 0 40px var(--accent-glow);
-      border-radius: 20px;
-      padding: clamp(18px, 4vw, 34px);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: rgba(59, 130, 246, 0.15);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.3);
-    }
-
-    .hero-title {
-      font-size: clamp(1.3rem, 4vw, 2rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-sub {
-      font-size: clamp(0.84rem, 2.2vw, 0.96rem);
-      color: var(--muted);
-    }
-
-    .countdown-grid {
-      width: 100%;
-      max-width: 760px;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(8px, 2vw, 16px);
-      margin-top: 6px;
-    }
-
-    .time-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: clamp(12px, 2.5vw, 22px) 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .time-num {
-      font-size: clamp(1.75rem, 6vw, 3.6rem);
-      font-weight: 800;
-      line-height: 1.05;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.03em;
-    }
-
-    .time-label {
-      margin-top: 6px;
-      font-size: clamp(0.68rem, 1.8vw, 0.8rem);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px 20px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      padding-top: 4px;
-    }
-
-    .hero-meta strong {
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Main Grid Layout */
-    .main-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-      gap: clamp(14px, 2.5vw, 22px);
-      align-items: start;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: clamp(14px, 2.5vw, 22px);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .panel-header h2 {
-      font-size: clamp(1rem, 2.2vw, 1.15rem);
-      font-weight: 700;
-    }
-
-    .pill {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .pill-danger { background: var(--danger-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
-    .pill-warn   { background: var(--warn-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-    .pill-ok     { background: var(--success-bg); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .pill-info   { background: rgba(59, 130, 246, 0.14); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.3); }
-
-    /* Subject Cards */
-    .exam-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .exam-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .exam-card:hover {
-      border-color: rgba(59, 130, 246, 0.45);
-      background: #1c2438;
-    }
-
-    .exam-card.active {
       border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.4);
+      color: #ffffff;
     }
 
-    .exam-card.done {
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 1px 5px;
+      border: 1px solid currentColor;
       opacity: 0.55;
     }
 
-    .exam-top {
+    /* Notice Strip */
+    .notice-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px clamp(16px, 3vw, 32px);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-elevated);
+      font-size: 0.82rem;
+    }
+
+    .notice-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .notice-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      flex-shrink: 0;
+    }
+
+    .notice-text {
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .notice-nav {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .icon-btn:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: clamp(24px, 4.5vw, 48px) clamp(16px, 3vw, 32px);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px 36px;
+      align-items: end;
+    }
+
+    .hero-meta-top {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .exam-name {
-      font-size: 1rem;
+    .micro-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .subject-code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+    }
+
+    .hero-subject {
+      font-size: clamp(1.6rem, 4vw, 2.75rem);
       font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
     }
 
-    .exam-date {
-      font-size: 0.82rem;
-      color: var(--muted);
+    .hero-date {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* Counter Matrix */
+    .counter-matrix {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+    }
+
+    .counter-cell {
+      padding: clamp(16px, 3vw, 30px) clamp(12px, 2vw, 24px);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .counter-cell:last-child {
+      border-right: none;
+    }
+
+    .counter-num {
+      font-family: var(--font-mono);
+      font-size: clamp(2.1rem, 6.2vw, 4.75rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .counter-cell.seconds .counter-num {
+      color: var(--accent);
+    }
+
+    .counter-unit {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+
+    /* Workspace Split */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      flex: 1;
+    }
+
+    .col-main {
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .col-side {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px clamp(16px, 3vw, 32px);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    /* Exam Rows */
+    .exam-table {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exam-row {
+      padding: 18px clamp(16px, 3vw, 32px);
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .exam-row:hover {
+      background: var(--bg-elevated);
+    }
+
+    .exam-row.active {
+      background: var(--bg-elevated);
+    }
+
+    .exam-row.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--accent);
+    }
+
+    .exam-row.completed {
+      opacity: 0.48;
+    }
+
+    .exam-row-top {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .exam-date-col {
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-mono);
+    }
+
+    .exam-day-num {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .exam-day-sub {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .exam-info {
+      min-width: 0;
+    }
+
+    .exam-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .exam-time {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
       margin-top: 2px;
     }
 
-    .exam-checks {
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-danger { color: var(--danger); background: var(--danger-soft); border-color: rgba(229, 72, 77, 0.3); }
+    .badge-warn   { color: var(--warn);   background: var(--warn-soft);   border-color: rgba(229, 160, 13, 0.3); }
+    .badge-ok     { color: var(--ok);     background: var(--ok-soft);     border-color: rgba(48, 164, 108, 0.3); }
+    .badge-neutral{ color: var(--ink-muted); background: var(--bg-subtle); border-color: var(--line-strong); }
+
+    /* Milestones inside row */
+    .milestones {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-left: 90px;
     }
 
-    .check-chip {
+    .check-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 8px;
+      gap: 7px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
       cursor: pointer;
       user-select: none;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     }
 
-    .check-chip input {
-      accent-color: var(--success);
-      width: 15px;
-      height: 15px;
+    .check-pill:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .check-pill input {
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border: 1px solid var(--ink-faint);
+      display: grid;
+      place-content: center;
       cursor: pointer;
     }
 
-    .check-chip:has(input:checked) {
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.4);
-      background: var(--success-bg);
+    .check-pill input:checked {
+      background: var(--ok);
+      border-color: var(--ok);
     }
 
-    /* Readiness Progress */
-    .progress-wrap {
+    .check-pill input:checked::after {
+      content: "";
+      width: 7px;
+      height: 4px;
+      border-left: 1.8px solid #fff;
+      border-bottom: 1.8px solid #fff;
+      transform: rotate(-45deg) translateY(-1px);
+    }
+
+    .check-pill:has(input:checked) {
+      color: var(--ok);
+      border-color: rgba(48, 164, 108, 0.4);
+      background: var(--ok-soft);
+    }
+
+    /* Side Modules */
+    .side-block {
+      padding: 20px clamp(16px, 2.5vw, 28px);
+      border-bottom: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 16px;
     }
 
-    .progress-row {
+    .readiness-top {
       display: flex;
+      align-items: baseline;
       justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--muted);
     }
 
-    .progress-bar {
+    .readiness-pct {
+      font-family: var(--font-mono);
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
       width: 100%;
-      height: 10px;
-      background: rgba(255, 255, 255, 0.07);
-      border-radius: 999px;
+      height: 6px;
+      background: var(--bg-subtle);
       overflow: hidden;
     }
 
-    .progress-fill {
+    .bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--success));
-      border-radius: 999px;
+      background: var(--ink);
       transition: width 0.3s ease;
     }
 
-    /* Focus Timer (Pomodoro) */
-    .pomo-display {
-      text-align: center;
-      font-size: clamp(2.2rem, 7vw, 3.2rem);
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-      padding: 14px 0;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    .strategy-note {
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      padding: 12px 14px;
+      border-left: 2px solid var(--accent);
+      background: var(--bg-elevated);
     }
 
-    .pomo-modes, .pomo-controls {
+    .strategy-note strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Focus Timer */
+    .focus-clock {
+      font-family: var(--font-mono);
+      font-size: clamp(2.4rem, 5vw, 3.3rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      padding: 22px 12px;
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+    }
+
+    .segmented {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+    }
+
+    .seg-btn {
+      appearance: none;
+      background: var(--bg);
+      color: var(--ink-muted);
+      border: none;
+      border-right: 1px solid var(--line);
+      padding: 9px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn:last-child {
+      border-right: none;
+    }
+
+    .seg-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    .focus-actions {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
       gap: 8px;
     }
 
-    .pomo-modes .btn.selected {
-      background: rgba(59, 130, 246, 0.2);
-      border-color: var(--accent);
-      color: #93c5fd;
-    }
-
-    .side-col {
+    /* Footer with AvoCraft Technologies Credit */
+    .footer {
+      margin-top: auto;
+      padding: 16px clamp(16px, 3vw, 32px);
+      border-top: 1px solid var(--line);
+      background: var(--bg-elevated);
       display: flex;
-      flex-direction: column;
-      gap: clamp(14px, 2.5vw, 22px);
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
     }
 
-    .note-box {
-      font-size: 0.83rem;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      line-height: 1.55;
+    .credit {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
     }
 
-    .note-box strong {
-      color: var(--text);
+    .credit strong {
+      color: var(--ink);
+      font-weight: 600;
     }
 
-    /* Desk Clock Fullscreen Mode */
-    body.desk-mode .topbar,
-    body.desk-mode .main-grid,
-    body.desk-mode .ticker {
+    .credit-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* Desk Mode (Minimal Fullscreen) */
+    body.desk-mode .header,
+    body.desk-mode .notice-strip,
+    body.desk-mode .workspace {
       display: none;
     }
 
-    body.desk-mode .container {
-      min-height: 100vh;
-      justify-content: center;
+    body.desk-mode .shell {
+      border: none;
       max-width: 100%;
     }
 
     body.desk-mode .hero {
+      flex: 1;
+      border-bottom: none;
+      align-content: center;
+      max-width: 1100px;
       width: 100%;
-      max-width: 960px;
       margin: 0 auto;
-      padding: clamp(24px, 6vw, 56px);
     }
 
-    .exit-desk {
+    .desk-exit {
       display: none;
       position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 50;
+      top: 18px;
+      right: 18px;
+      z-index: 40;
     }
 
-    body.desk-mode .exit-desk {
+    body.desk-mode .desk-exit {
       display: inline-flex;
     }
 
     /* Responsive Breakpoints */
-    @media (max-width: 900px) {
-      .main-grid {
+    @media (max-width: 960px) {
+      .hero {
         grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 16px;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .col-main {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
       }
     }
 
-    @media (max-width: 520px) {
-      .topbar {
-        flex-direction: column;
-        align-items: stretch;
+    @media (max-width: 600px) {
+      .shell {
+        border-left: none;
+        border-right: none;
       }
 
-      .top-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+      .ist-pill, .kbd {
+        display: none;
       }
 
-      .countdown-grid {
+      .notice-text {
+        white-space: normal;
+      }
+
+      .counter-matrix {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .exam-checks {
-        display: grid;
-        grid-template-columns: 1fr;
+      .counter-cell:nth-child(2) {
+        border-right: none;
+      }
+
+      .counter-cell:nth-child(1),
+      .counter-cell:nth-child(2) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .exam-row-top {
+        grid-template-columns: 64px minmax(0, 1fr);
+      }
+
+      .exam-row-top .badge {
+        grid-column: 1 / -1;
+        justify-self: start;
+      }
+
+      .milestones {
+        padding-left: 0;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
   </style>
 </head>
 <body>
-  <button class="btn exit-desk" id="exitDeskBtn" type="button">Exit Desk Mode</button>
+  <button class="btn desk-exit" id="exitDeskBtn" type="button">Exit Desk Mode <span class="kbd">ESC</span></button>
 
-  <div class="container">
-    <!-- Top Bar -->
-    <header class="topbar">
-      <div class="brand">
-        <h1>GSEB HSC Science 2027 — Mission Board</h1>
-        <span>PCM • Gujarati Medium • Computer Studies (IST)</span>
+  <div class="shell">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="status-mark" aria-hidden="true"></span>
+        <div class="title-block">
+          <h1>GSEB HSC Science 2027</h1>
+          <span>PCM • Gujarati Medium • Computer (331)</span>
+        </div>
       </div>
-      <div class="top-actions">
-        <button class="btn" id="resetTargetBtn" type="button">Next Exam</button>
-        <button class="btn btn-primary" id="deskModeBtn" type="button">Desk Clock Mode</button>
+      <div class="header-right">
+        <div class="ist-pill" id="istClock">--:--:-- IST</div>
+        <button class="btn" id="nextPaperBtn" type="button">Next Paper</button>
+        <button class="btn" id="themeBtn" type="button" aria-label="Toggle theme">Light</button>
+        <button class="btn btn-accent" id="deskBtn" type="button">Desk Mode <span class="kbd">F</span></button>
       </div>
     </header>
 
-    <!-- Awareness Ticker -->
-    <div class="ticker" role="status" aria-live="polite">
-      <span class="ticker-dot" aria-hidden="true"></span>
-      <span id="tickerText">Physics pachi Chemistry mate khali 1 j divas no gap che — Chemistry aatyr thi j pakku karo!</span>
+    <!-- Awareness Strip -->
+    <div class="notice-strip" role="status" aria-live="polite">
+      <div class="notice-left">
+        <span class="notice-tag">Brief</span>
+        <span class="notice-text" id="noticeText">Physics (Mar 2) pachi Chemistry (Mar 4) mate khali 1 j divas no gap che — Chemistry aatyr thi pakku rakho.</span>
+      </div>
+      <div class="notice-nav">
+        <button class="icon-btn" id="prevNotice" type="button" aria-label="Previous note">&lt;</button>
+        <button class="icon-btn" id="nextNotice" type="button" aria-label="Next note">&gt;</button>
+      </div>
     </div>
 
     <!-- Hero Countdown -->
-    <section class="hero" aria-label="Board Exam Countdown">
-      <div class="hero-badge" id="heroBadge">NEXT UPCOMING PAPER</div>
-      <h2 class="hero-title" id="heroSubject">Physics (054)</h2>
-      <p class="hero-sub" id="heroSchedule">Tue, 2 Mar 2027 • 3:00 PM – 6:30 PM IST</p>
+    <section class="hero" aria-label="Primary Countdown">
+      <div>
+        <div class="hero-meta-top">
+          <span class="micro-label" id="heroState">Next Scheduled Paper</span>
+          <span class="subject-code" id="heroCode">CODE 054</span>
+        </div>
+        <h2 class="hero-subject" id="heroSubject">Physics</h2>
+        <p class="hero-date" id="heroDate">Tue, 02 Mar 2027 • 15:00 – 18:30 IST</p>
+      </div>
 
-      <div class="countdown-grid">
-        <div class="time-box">
-          <div class="time-num" id="cdDays">00</div>
-          <div class="time-label">Days</div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="micro-label">Hours Left</span>
+          <span class="stat-val" id="totalHours">0</span>
         </div>
-        <div class="time-box">
-          <div class="time-num" id="cdHours">00</div>
-          <div class="time-label">Hours</div>
-        </div>
-        <div class="time-box">
-          <div class="time-num" id="cdMins">00</div>
-          <div class="time-label">Minutes</div>
-        </div>
-        <div class="time-box">
-          <div class="time-num" id="cdSecs">00</div>
-          <div class="time-label">Seconds</div>
+        <div class="stat-item">
+          <span class="micro-label">Gap Status</span>
+          <span class="stat-val" id="heroGap">Opening</span>
         </div>
       </div>
 
-      <div class="hero-meta">
-        <span>Total Hours Left: <strong id="totalHours">0</strong> hrs</span>
-        <span>IST Now: <strong id="liveIstClock">--:--:--</strong></span>
+      <div class="counter-matrix">
+        <div class="counter-cell">
+          <span class="counter-num" id="dVal">00</span>
+          <span class="counter-unit">Days</span>
+        </div>
+        <div class="counter-cell">
+          <span class="counter-num" id="hVal">00</span>
+          <span class="counter-unit">Hours</span>
+        </div>
+        <div class="counter-cell">
+          <span class="counter-num" id="mVal">00</span>
+          <span class="counter-unit">Minutes</span>
+        </div>
+        <div class="counter-cell seconds">
+          <span class="counter-num" id="sVal">00</span>
+          <span class="counter-unit">Seconds</span>
+        </div>
       </div>
     </section>
 
-    <!-- Main Dashboard Grid -->
-    <main class="main-grid">
-      <!-- Timetable & Gap Radar -->
-      <section class="panel">
-        <div class="panel-header">
-          <h2>Exam Timetable & Gap Radar</h2>
-          <span class="pill pill-info">Tap paper to preview timer</span>
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Timetable Column -->
+      <section class="col-main">
+        <div class="section-head">
+          <h2>Theory Schedule &amp; Gap Matrix</h2>
+          <span class="micro-label">Click paper to focus</span>
         </div>
-        <div class="exam-list" id="examList"></div>
+        <div class="exam-table" id="examTable"></div>
       </section>
 
-      <!-- Side Column: Readiness + Focus Timer -->
-      <aside class="side-col">
-        <!-- Overall Readiness -->
-        <section class="panel">
-          <div class="panel-header">
-            <h2>Board Readiness</h2>
-            <span class="pill pill-ok" id="readinessBadge">0% Ready</span>
+      <!-- Side Tools Column -->
+      <aside class="col-side">
+        <!-- Readiness Block -->
+        <div class="section-head">
+          <h2>Preparation Index</h2>
+          <span class="micro-label" id="milestoneCount">0 / 15</span>
+        </div>
+        <div class="side-block">
+          <div class="readiness-top">
+            <span class="readiness-pct" id="readinessPct">0%</span>
+            <span class="micro-label">Syllabus • PYQ • Revision</span>
           </div>
-          <div class="progress-wrap">
-            <div class="progress-row">
-              <span>Completed Milestones</span>
-              <strong id="readinessCount">0 / 15</strong>
-            </div>
-            <div class="progress-bar">
-              <div class="progress-fill" id="readinessFill"></div>
-            </div>
+          <div class="bar-track">
+            <div class="bar-fill" id="readinessBar"></div>
           </div>
-          <div class="note-box">
-            <strong>Gap Strategy:</strong> Chemistry (Mar 4) ane Computer (Mar 18) mate khali <strong>1-day gap</strong> che. Maths (Mar 12) ma 7 divas malse, etle Physics & Chemistry par pehla focus rakho.
+          <div class="strategy-note">
+            <strong>Critical Windows:</strong> Chemistry (04 Mar) ane Computer Studies (18 Mar) ma khali <strong>1-day gap</strong> che. Maths (12 Mar) ma 7 divas malse, etle haal Physics + Chemistry par maximum focus rakho.
           </div>
-        </section>
+        </div>
 
-        <!-- Study Focus Timer -->
-        <section class="panel">
-          <div class="panel-header">
-            <h2>Study Focus Timer</h2>
-            <span class="pill pill-warn" id="pomoStatus">Ready</span>
+        <!-- Focus Timer Block -->
+        <div class="section-head">
+          <h2>Deep Study Session</h2>
+          <span class="micro-label" id="pomoState">Standby</span>
+        </div>
+        <div class="side-block">
+          <div class="segmented" role="group" aria-label="Session length">
+            <button class="seg-btn active" data-min="25" type="button">25 MIN</button>
+            <button class="seg-btn" data-min="50" type="button">50 MIN</button>
+            <button class="seg-btn" data-min="5" type="button">05 BREAK</button>
           </div>
-
-          <div class="pomo-modes">
-            <button class="btn selected" data-min="25" type="button">25m</button>
-            <button class="btn" data-min="50" type="button">50m</button>
-            <button class="btn" data-min="5" type="button">5m Break</button>
+          <div class="focus-clock" id="pomoClock">25:00</div>
+          <div class="focus-actions">
+            <button class="btn btn-accent" id="pomoToggle" type="button">Start <span class="kbd">Space</span></button>
+            <button class="btn" id="pomoReset" type="button">Reset</button>
+            <button class="btn" id="muteBtn" type="button">Sound On</button>
           </div>
-
-          <div class="pomo-display" id="pomoDisplay">25:00</div>
-
-          <div class="pomo-controls">
-            <button class="btn btn-primary" id="pomoStartBtn" type="button">Start</button>
-            <button class="btn" id="pomoPauseBtn" type="button">Pause</button>
-            <button class="btn" id="pomoResetBtn" type="button">Reset</button>
-          </div>
-        </section>
+        </div>
       </aside>
     </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="credit">
+        <span class="credit-dot" aria-hidden="true"></span>
+        Developed and Managed by <strong>AvoCraft Technologies</strong>
+      </div>
+      <div class="micro-label">GSEB HSC Science 2027 • IST (UTC+05:30)</div>
+    </footer>
   </div>
 
   <script>
     (function () {
-      // GSEB HSC Science 2027 — PCM + Gujarati Medium + Computer Studies
       const EXAMS = [
         {
           id: "phy",
-          name: "Physics (054)",
-          dateText: "Tue, 2 Mar 2027 • 3:00 PM – 6:30 PM IST",
+          code: "054",
+          name: "Physics",
+          dayNum: "02 MAR",
+          daySub: "TUE 2027",
+          fullDate: "Tue, 02 Mar 2027 • 15:00 – 18:30 IST",
+          timeShort: "3:00 PM – 6:30 PM",
           iso: "2027-03-02T15:00:00+05:30",
-          gapLabel: "First Paper",
-          gapType: "info"
+          gapShort: "Opening",
+          gapBadge: "First Paper",
+          gapClass: "badge-neutral"
         },
         {
           id: "chem",
-          name: "Chemistry (052)",
-          dateText: "Thu, 4 Mar 2027 • 3:00 PM – 6:30 PM IST",
+          code: "052",
+          name: "Chemistry",
+          dayNum: "04 MAR",
+          daySub: "THU 2027",
+          fullDate: "Thu, 04 Mar 2027 • 15:00 – 18:30 IST",
+          timeShort: "3:00 PM – 6:30 PM",
           iso: "2027-03-04T15:00:00+05:30",
-          gapLabel: "1-Day Gap (Tight!)",
-          gapType: "danger"
+          gapShort: "1 Day",
+          gapBadge: "1-Day Gap",
+          gapClass: "badge-danger"
         },
         {
           id: "math",
-          name: "Mathematics (050)",
-          dateText: "Fri, 12 Mar 2027 • 3:00 PM – 6:30 PM IST",
+          code: "050",
+          name: "Mathematics",
+          dayNum: "12 MAR",
+          daySub: "FRI 2027",
+          fullDate: "Fri, 12 Mar 2027 • 15:00 – 18:30 IST",
+          timeShort: "3:00 PM – 6:30 PM",
           iso: "2027-03-12T15:00:00+05:30",
-          gapLabel: "7-Day Gap",
-          gapType: "ok"
+          gapShort: "7 Days",
+          gapBadge: "7-Day Gap",
+          gapClass: "badge-ok"
         },
         {
           id: "eng",
-          name: "English – Second Language (013)",
-          dateText: "Tue, 16 Mar 2027 • 3:00 PM – 6:30 PM IST",
+          code: "013",
+          name: "English — Second Language",
+          dayNum: "16 MAR",
+          daySub: "TUE 2027",
+          fullDate: "Tue, 16 Mar 2027 • 15:00 – 18:30 IST",
+          timeShort: "3:00 PM – 6:30 PM",
           iso: "2027-03-16T15:00:00+05:30",
-          gapLabel: "3-Day Gap",
-          gapType: "warn"
+          gapShort: "3 Days",
+          gapBadge: "3-Day Gap",
+          gapClass: "badge-warn"
         },
         {
           id: "comp",
-          name: "Computer Studies Theory (331)",
-          dateText: "Thu, 18 Mar 2027 • 3:00 PM – 5:15 PM IST",
+          code: "331",
+          name: "Computer Studies Theory",
+          dayNum: "18 MAR",
+          daySub: "THU 2027",
+          fullDate: "Thu, 18 Mar 2027 • 15:00 – 17:15 IST",
+          timeShort: "3:00 PM – 5:15 PM",
           iso: "2027-03-18T15:00:00+05:30",
-          gapLabel: "1-Day Gap (Tight!)",
-          gapType: "danger"
+          gapShort: "1 Day",
+          gapBadge: "1-Day Gap",
+          gapClass: "badge-danger"
         }
       ];
 
-      const AWARENESS_LINES = [
-        "Physics (Mar 2) pachi Chemistry (Mar 4) mate khali 1 j divas che — organic & numericals aatyr thi strong rakho!",
-        "Computer Studies (331) scoring subject che, pan English pachi khali 1 j divas no gap che — MCQs weekend ma finish karo.",
-        "Daily 1 board paper ya 25 MCQs solve karsho to March ma zero panic rehse.",
-        "Maths mate 7 divas no gap malse, etle haal Physics ane Chemistry ni derivation + formulas par vadhare dhyan aapo.",
-        "Timer chalu che — aaje 1 topic complete karyo ke nahi? Chalo 25 minute no focus session start karo!"
+      const NOTICES = [
+        "Physics (Mar 2) pachi Chemistry (Mar 4) mate khali 1 j divas no gap che — Chemistry aatyr thi pakku rakho.",
+        "Computer Studies (331) high-scoring che, pan English pachi 1 j divas che — MCQs weekend ma finish karo.",
+        "Maths mate 7 divas malse; haal Physics derivations ane Chemistry organic reactions par focus karo.",
+        "Daily ek board PYQ set solve karsho to March ma confidence automatic high rehse."
       ];
 
-      const STORAGE_KEY = "gseb_2027_readiness_v1";
-      let readiness = loadReadiness();
-      let selectedExamId = null;
+      const STORE_KEY = "avocraft_gseb2027_state_v1";
+      const THEME_KEY = "avocraft_gseb2027_theme_v1";
 
-      // DOM refs
-      const examListEl = document.getElementById("examList");
-      const heroBadge = document.getElementById("heroBadge");
+      let state = loadJSON(STORE_KEY, {});
+      let selectedId = null;
+      let noticeIdx = 0;
+
+      // DOM
+      const examTable = document.getElementById("examTable");
+      const heroState = document.getElementById("heroState");
+      const heroCode = document.getElementById("heroCode");
       const heroSubject = document.getElementById("heroSubject");
-      const heroSchedule = document.getElementById("heroSchedule");
-      const cdDays = document.getElementById("cdDays");
-      const cdHours = document.getElementById("cdHours");
-      const cdMins = document.getElementById("cdMins");
-      const cdSecs = document.getElementById("cdSecs");
-      const totalHoursEl = document.getElementById("totalHours");
-      const liveIstClock = document.getElementById("liveIstClock");
-      const tickerText = document.getElementById("tickerText");
-      const readinessBadge = document.getElementById("readinessBadge");
-      const readinessCount = document.getElementById("readinessCount");
-      const readinessFill = document.getElementById("readinessFill");
+      const heroDate = document.getElementById("heroDate");
+      const heroGap = document.getElementById("heroGap");
+      const totalHours = document.getElementById("totalHours");
+      const istClock = document.getElementById("istClock");
+      const dVal = document.getElementById("dVal");
+      const hVal = document.getElementById("hVal");
+      const mVal = document.getElementById("mVal");
+      const sVal = document.getElementById("sVal");
+      const noticeText = document.getElementById("noticeText");
+      const readinessPct = document.getElementById("readinessPct");
+      const readinessBar = document.getElementById("readinessBar");
+      const milestoneCount = document.getElementById("milestoneCount");
+      const themeBtn = document.getElementById("themeBtn");
 
-      function loadReadiness() {
+      function loadJSON(key, fallback) {
         try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+          return JSON.parse(localStorage.getItem(key)) || fallback;
         } catch {
-          return {};
+          return fallback;
         }
       }
 
-      function saveReadiness() {
+      function saveJSON(key, val) {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(readiness));
+          localStorage.setItem(key, JSON.stringify(val));
         } catch {}
-      }
-
-      function getNextUpcomingExam() {
-        const now = Date.now();
-        return EXAMS.find(e => new Date(e.iso).getTime() > now) || EXAMS[EXAMS.length - 1];
-      }
-
-      function getActiveExam() {
-        if (selectedExamId) {
-          const found = EXAMS.find(e => e.id === selectedExamId);
-          if (found) return found;
-        }
-        return getNextUpcomingExam();
-      }
-
-      function renderExams() {
-        const now = Date.now();
-        const active = getActiveExam();
-        examListEl.innerHTML = "";
-
-        EXAMS.forEach(exam => {
-          const examTime = new Date(exam.iso).getTime();
-          const isPast = examTime <= now;
-          const isActive = active.id === exam.id;
-          const state = readiness[exam.id] || { syllabus: false, pyq: false, revision: false };
-
-          const card = document.createElement("div");
-          card.className = `exam-card${isActive ? " active" : ""}${isPast ? " done" : ""}`;
-          card.innerHTML = `
-            <div class="exam-top">
-              <div>
-                <div class="exam-name">${exam.name}</div>
-                <div class="exam-date">${exam.dateText}</div>
-              </div>
-              <span class="pill pill-${isPast ? "ok" : exam.gapType}">
-                ${isPast ? "Completed" : exam.gapLabel}
-              </span>
-            </div>
-            <div class="exam-checks">
-              <label class="check-chip">
-                <input type="checkbox" data-id="${exam.id}" data-field="syllabus" ${state.syllabus ? "checked" : ""}>
-                Syllabus Done
-              </label>
-              <label class="check-chip">
-                <input type="checkbox" data-id="${exam.id}" data-field="pyq" ${state.pyq ? "checked" : ""}>
-                Board PYQs
-              </label>
-              <label class="check-chip">
-                <input type="checkbox" data-id="${exam.id}" data-field="revision" ${state.revision ? "checked" : ""}>
-                Revision Ready
-              </label>
-            </div>
-          `;
-
-          card.addEventListener("click", (e) => {
-            if (e.target.closest(".check-chip")) return;
-            selectedExamId = exam.id;
-            renderExams();
-            updateCountdown();
-          });
-
-          card.querySelectorAll("input[type='checkbox']").forEach(cb => {
-            cb.addEventListener("change", (e) => {
-              const id = e.target.dataset.id;
-              const field = e.target.dataset.field;
-              if (!readiness[id]) readiness[id] = { syllabus: false, pyq: false, revision: false };
-              readiness[id][field] = e.target.checked;
-              saveReadiness();
-              updateReadinessUI();
-            });
-          });
-
-          examListEl.appendChild(card);
-        });
-      }
-
-      function updateReadinessUI() {
-        const total = EXAMS.length * 3;
-        let done = 0;
-        EXAMS.forEach(exam => {
-          const s = readiness[exam.id];
-          if (s) {
-            if (s.syllabus) done++;
-            if (s.pyq) done++;
-            if (s.revision) done++;
-          }
-        });
-        const pct = Math.round((done / total) * 100);
-        readinessBadge.textContent = `${pct}% Ready`;
-        readinessCount.textContent = `${done} / ${total}`;
-        readinessFill.style.width = `${pct}%`;
       }
 
       function pad(n) {
         return String(n).padStart(2, "0");
       }
 
-      function updateCountdown() {
+      function getNextExam() {
+        const now = Date.now();
+        return EXAMS.find(e => new Date(e.iso).getTime() > now) || EXAMS[EXAMS.length - 1];
+      }
+
+      function getActiveExam() {
+        if (selectedId) {
+          const found = EXAMS.find(e => e.id === selectedId);
+          if (found) return found;
+        }
+        return getNextExam();
+      }
+
+      function renderSchedule() {
+        const now = Date.now();
+        const active = getActiveExam();
+        examTable.innerHTML = "";
+
+        EXAMS.forEach(exam => {
+          const isPast = new Date(exam.iso).getTime() <= now;
+          const isActive = active.id === exam.id;
+          const checks = state[exam.id] || { syllabus: false, pyq: false, revision: false };
+
+          const row = document.createElement("div");
+          row.className = `exam-row${isActive ? " active" : ""}${isPast ? " completed" : ""}`;
+          row.innerHTML = `
+            <div class="exam-row-top">
+              <div class="exam-date-col">
+                <span class="exam-day-num">${exam.dayNum}</span>
+                <span class="exam-day-sub">${exam.daySub}</span>
+              </div>
+              <div class="exam-info">
+                <div class="exam-title">${exam.name} <span class="micro-label">(${exam.code})</span></div>
+                <div class="exam-time">${exam.timeShort} IST</div>
+              </div>
+              <span class="badge ${isPast ? "badge-ok" : exam.gapClass}">
+                ${isPast ? "Completed" : exam.gapBadge}
+              </span>
+            </div>
+            <div class="milestones">
+              <label class="check-pill">
+                <input type="checkbox" data-id="${exam.id}" data-key="syllabus" ${checks.syllabus ? "checked" : ""}>
+                Syllabus
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" data-id="${exam.id}" data-key="pyq" ${checks.pyq ? "checked" : ""}>
+                Board PYQs
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" data-id="${exam.id}" data-key="revision" ${checks.revision ? "checked" : ""}>
+                Revision
+              </label>
+            </div>
+          `;
+
+          row.addEventListener("click", (e) => {
+            if (e.target.closest(".check-pill")) return;
+            selectedId = exam.id;
+            renderSchedule();
+            tick();
+          });
+
+          row.querySelectorAll("input[type='checkbox']").forEach(input => {
+            input.addEventListener("change", (e) => {
+              const id = e.target.dataset.id;
+              const key = e.target.dataset.key;
+              if (!state[id]) state[id] = { syllabus: false, pyq: false, revision: false };
+              state[id][key] = e.target.checked;
+              saveJSON(STORE_KEY, state);
+              updateReadiness();
+            });
+          });
+
+          examTable.appendChild(row);
+        });
+      }
+
+      function updateReadiness() {
+        const total = EXAMS.length * 3;
+        let done = 0;
+        EXAMS.forEach(e => {
+          const c = state[e.id];
+          if (c) {
+            if (c.syllabus) done++;
+            if (c.pyq) done++;
+            if (c.revision) done++;
+          }
+        });
+        const pct = Math.round((done / total) * 100);
+        readinessPct.textContent = `${pct}%`;
+        readinessBar.style.width = `${pct}%`;
+        milestoneCount.textContent = `${done} / ${total}`;
+      }
+
+      function tick() {
         const now = new Date();
         const exam = getActiveExam();
-        const nextExam = getNextUpcomingExam();
-        const target = new Date(exam.iso).getTime();
-        const diff = target - now.getTime();
+        const next = getNextExam();
+        const diff = new Date(exam.iso).getTime() - now.getTime();
 
+        heroState.textContent = exam.id === next.id ? "Next Scheduled Paper" : "Selected Paper Preview";
+        heroCode.textContent = `CODE ${exam.code}`;
         heroSubject.textContent = exam.name;
-        heroSchedule.textContent = exam.dateText;
-        heroBadge.textContent = exam.id === nextExam.id ? "NEXT UPCOMING PAPER" : "SELECTED PAPER PREVIEW";
+        heroDate.textContent = exam.fullDate;
+        heroGap.textContent = exam.gapShort;
 
-        // IST Live Clock
-        liveIstClock.textContent = now.toLocaleTimeString("en-IN", {
+        istClock.textContent = now.toLocaleTimeString("en-IN", {
           timeZone: "Asia/Kolkata",
           hour: "2-digit",
           minute: "2-digit",
           second: "2-digit",
-          hour12: true
-        });
+          hour12: false
+        }) + " IST";
 
         if (diff <= 0) {
-          cdDays.textContent = "00";
-          cdHours.textContent = "00";
-          cdMins.textContent = "00";
-          cdSecs.textContent = "00";
-          totalHoursEl.textContent = "0";
+          dVal.textContent = "00";
+          hVal.textContent = "00";
+          mVal.textContent = "00";
+          sVal.textContent = "00";
+          totalHours.textContent = "0";
           return;
         }
 
-        const totalSec = Math.floor(diff / 1000);
-        const days = Math.floor(totalSec / 86400);
-        const hours = Math.floor((totalSec % 86400) / 3600);
-        const mins = Math.floor((totalSec % 3600) / 60);
-        const secs = totalSec % 60;
-
-        cdDays.textContent = days;
-        cdHours.textContent = pad(hours);
-        cdMins.textContent = pad(mins);
-        cdSecs.textContent = pad(secs);
-        totalHoursEl.textContent = Math.floor(diff / 3600000).toLocaleString("en-IN");
+        const sec = Math.floor(diff / 1000);
+        dVal.textContent = Math.floor(sec / 86400);
+        hVal.textContent = pad(Math.floor((sec % 86400) / 3600));
+        mVal.textContent = pad(Math.floor((sec % 3600) / 60));
+        sVal.textContent = pad(sec % 60);
+        totalHours.textContent = Math.floor(diff / 3600000).toLocaleString("en-IN");
       }
 
-      // Ticker rotation
-      let tickerIdx = 0;
-      setInterval(() => {
-        tickerIdx = (tickerIdx + 1) % AWARENESS_LINES.length;
-        tickerText.textContent = AWARENESS_LINES[tickerIdx];
-      }, 7000);
+      // Notice Controls
+      function showNotice(i) {
+        noticeIdx = (i + NOTICES.length) % NOTICES.length;
+        noticeText.textContent = NOTICES[noticeIdx];
+      }
 
-      // Reset to next upcoming exam
-      document.getElementById("resetTargetBtn").addEventListener("click", () => {
-        selectedExamId = null;
-        renderExams();
-        updateCountdown();
+      document.getElementById("prevNotice").addEventListener("click", () => showNotice(noticeIdx - 1));
+      document.getElementById("nextNotice").addEventListener("click", () => showNotice(noticeIdx + 1));
+      setInterval(() => showNotice(noticeIdx + 1), 8000);
+
+      // Theme Switch
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        themeBtn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem(THEME_KEY, t); } catch {}
+      }
+
+      applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+      themeBtn.addEventListener("click", () => {
+        const curr = document.documentElement.getAttribute("data-theme");
+        applyTheme(curr === "dark" ? "light" : "dark");
       });
 
-      // Desk Clock Mode
-      const deskModeBtn = document.getElementById("deskModeBtn");
-      const exitDeskBtn = document.getElementById("exitDeskBtn");
+      // Next Paper reset
+      document.getElementById("nextPaperBtn").addEventListener("click", () => {
+        selectedId = null;
+        renderSchedule();
+        tick();
+      });
 
-      deskModeBtn.addEventListener("click", () => {
+      // Desk Mode
+      function enterDesk() {
         document.body.classList.add("desk-mode");
         if (document.documentElement.requestFullscreen) {
           document.documentElement.requestFullscreen().catch(() => {});
         }
-      });
+      }
 
-      exitDeskBtn.addEventListener("click", () => {
+      function exitDesk() {
         document.body.classList.remove("desk-mode");
         if (document.fullscreenElement && document.exitFullscreen) {
           document.exitFullscreen().catch(() => {});
         }
-      });
+      }
 
+      document.getElementById("deskBtn").addEventListener("click", enterDesk);
+      document.getElementById("exitDeskBtn").addEventListener("click", exitDesk);
       document.addEventListener("fullscreenchange", () => {
-        if (!document.fullscreenElement) {
-          document.body.classList.remove("desk-mode");
-        }
+        if (!document.fullscreenElement) document.body.classList.remove("desk-mode");
       });
 
-      // Pomodoro Study Timer with Web Audio Chime
+      // Deep Study Session Timer
       let pomoDuration = 25 * 60;
-      let pomoRemaining = pomoDuration;
-      let pomoInterval = null;
+      let pomoLeft = pomoDuration;
+      let pomoTimer = null;
+      let soundOn = true;
 
-      const pomoDisplay = document.getElementById("pomoDisplay");
-      const pomoStatus = document.getElementById("pomoStatus");
-      const modeButtons = document.querySelectorAll(".pomo-modes .btn");
+      const pomoClock = document.getElementById("pomoClock");
+      const pomoState = document.getElementById("pomoState");
+      const pomoToggle = document.getElementById("pomoToggle");
+      const muteBtn = document.getElementById("muteBtn");
+      const segBtns = document.querySelectorAll(".seg-btn");
 
-      function playChime() {
+      function renderPomo() {
+        pomoClock.textContent = `${pad(Math.floor(pomoLeft / 60))}:${pad(pomoLeft % 60)}`;
+      }
+
+      function chime() {
+        if (!soundOn) return;
         try {
           const ctx = new (window.AudioContext || window.webkitAudioContext)();
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(660, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25);
-          gain.gain.setValueAtTime(0.15, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start();
-          osc.stop(ctx.currentTime + 0.7);
+          osc.stop(ctx.currentTime + 0.65);
         } catch {}
       }
 
-      function renderPomo() {
-        const m = Math.floor(pomoRemaining / 60);
-        const s = pomoRemaining % 60;
-        pomoDisplay.textContent = `${pad(m)}:${pad(s)}`;
+      function togglePomo() {
+        if (pomoTimer) {
+          clearInterval(pomoTimer);
+          pomoTimer = null;
+          pomoState.textContent = "Paused";
+          pomoToggle.innerHTML = 'Resume <span class="kbd">Space</span>';
+          return;
+        }
+        if (pomoLeft <= 0) pomoLeft = pomoDuration;
+        pomoState.textContent = "Running";
+        pomoToggle.innerHTML = 'Pause <span class="kbd">Space</span>';
+        pomoTimer = setInterval(() => {
+          if (pomoLeft > 0) {
+            pomoLeft--;
+            renderPomo();
+          } else {
+            clearInterval(pomoTimer);
+            pomoTimer = null;
+            pomoState.textContent = "Complete";
+            pomoToggle.innerHTML = 'Start <span class="kbd">Space</span>';
+            chime();
+          }
+        }, 1000);
       }
 
-      modeButtons.forEach(btn => {
+      segBtns.forEach(btn => {
         btn.addEventListener("click", () => {
-          clearInterval(pomoInterval);
-          pomoInterval = null;
-          modeButtons.forEach(b => b.classList.remove("selected"));
-          btn.classList.add("selected");
+          clearInterval(pomoTimer);
+          pomoTimer = null;
+          segBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
           pomoDuration = Number(btn.dataset.min) * 60;
-          pomoRemaining = pomoDuration;
-          pomoStatus.textContent = "Ready";
+          pomoLeft = pomoDuration;
+          pomoState.textContent = "Standby";
+          pomoToggle.innerHTML = 'Start <span class="kbd">Space</span>';
           renderPomo();
         });
       });
 
-      document.getElementById("pomoStartBtn").addEventListener("click", () => {
-        if (pomoInterval) return;
-        pomoStatus.textContent = "Focusing";
-        pomoInterval = setInterval(() => {
-          if (pomoRemaining > 0) {
-            pomoRemaining--;
-            renderPomo();
-          } else {
-            clearInterval(pomoInterval);
-            pomoInterval = null;
-            pomoStatus.textContent = "Done!";
-            playChime();
-          }
-        }, 1000);
-      });
+      pomoToggle.addEventListener("click", togglePomo);
 
-      document.getElementById("pomoPauseBtn").addEventListener("click", () => {
-        clearInterval(pomoInterval);
-        pomoInterval = null;
-        pomoStatus.textContent = "Paused";
-      });
-
-      document.getElementById("pomoResetBtn").addEventListener("click", () => {
-        clearInterval(pomoInterval);
-        pomoInterval = null;
-        pomoRemaining = pomoDuration;
-        pomoStatus.textContent = "Ready";
+      document.getElementById("pomoReset").addEventListener("click", () => {
+        clearInterval(pomoTimer);
+        pomoTimer = null;
+        pomoLeft = pomoDuration;
+        pomoState.textContent = "Standby";
+        pomoToggle.innerHTML = 'Start <span class="kbd">Space</span>';
         renderPomo();
       });
 
+      muteBtn.addEventListener("click", () => {
+        soundOn = !soundOn;
+        muteBtn.textContent = soundOn ? "Sound On" : "Muted";
+      });
+
+      // Keyboard Shortcuts (F = Desk Mode, Space = Focus Timer, Esc = Exit Desk)
+      document.addEventListener("keydown", (e) => {
+        if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+        if (e.key === "f" || e.key === "F") {
+          document.body.classList.contains("desk-mode") ? exitDesk() : enterDesk();
+        } else if (e.key === "Escape" && document.body.classList.contains("desk-mode")) {
+          exitDesk();
+        } else if (e.code === "Space" && !document.body.classList.contains("desk-mode")) {
+          e.preventDefault();
+          togglePomo();
+        }
+      });
+
       // Init
-      renderExams();
-      updateReadinessUI();
-      updateCountdown();
+      renderSchedule();
+      updateReadiness();
       renderPomo();
-      setInterval(updateCountdown, 1000);
+      tick();
+      setInterval(tick, 1000);
     })();
   </script>
 </body>
