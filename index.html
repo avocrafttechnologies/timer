@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GSEB 2027 Board Exam Timer — PCM + Computer</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #121622;
+      --surface-2: #181e2e;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f5f9;
+      --muted: #9aa4b8;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.25);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at top right, #141c33 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(14px, 3vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 2.5vw, 22px);
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      min-height: 42px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: #20283d;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+
+    /* Awareness Ticker */
+    .ticker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(59, 130, 246, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 12px;
+      font-size: clamp(0.84rem, 2vw, 0.94rem);
+    }
+
+    .ticker-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--warn);
+      box-shadow: 0 0 10px var(--warn);
+      flex-shrink: 0;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Hero Countdown */
+    .hero {
+      background: linear-gradient(145deg, #13192b 0%, #0e1320 100%);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      box-shadow: var(--shadow), 0 0 40px var(--accent-glow);
+      border-radius: 20px;
+      padding: clamp(18px, 4vw, 34px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .hero-title {
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.84rem, 2.2vw, 0.96rem);
+      color: var(--muted);
+    }
+
+    .countdown-grid {
+      width: 100%;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(8px, 2vw, 16px);
+      margin-top: 6px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(12px, 2.5vw, 22px) 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .time-num {
+      font-size: clamp(1.75rem, 6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+
+    .time-label {
+      margin-top: 6px;
+      font-size: clamp(0.68rem, 1.8vw, 0.8rem);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Grid Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: clamp(14px, 2.5vw, 22px);
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(14px, 2.5vw, 22px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-header h2 {
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      font-weight: 700;
+    }
+
+    .pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-danger { background: var(--danger-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .pill-warn   { background: var(--warn-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .pill-ok     { background: var(--success-bg); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .pill-info   { background: rgba(59, 130, 246, 0.14); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.3); }
+
+    /* Subject Cards */
+    .exam-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .exam-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exam-card:hover {
+      border-color: rgba(59, 130, 246, 0.45);
+      background: #1c2438;
+    }
+
+    .exam-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.4);
+    }
+
+    .exam-card.done {
+      opacity: 0.55;
+    }
+
+    .exam-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .exam-name {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .exam-date {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .exam-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .check-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-chip input {
+      accent-color: var(--success);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .check-chip:has(input:checked) {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.4);
+      background: var(--success-bg);
+    }
+
+    /* Readiness Progress */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Focus Timer (Pomodoro) */
+    .pomo-display {
+      text-align: center;
+      font-size: clamp(2.2rem, 7vw, 3.2rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      padding: 14px 0;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .pomo-modes, .pomo-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .pomo-modes .btn.selected {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: var(--accent);
+      color: #93c5fd;
+    }
+
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 2.5vw, 22px);
+    }
+
+    .note-box {
+      font-size: 0.83rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      line-height: 1.55;
+    }
+
+    .note-box strong {
+      color: var(--text);
+    }
+
+    /* Desk Clock Fullscreen Mode */
+    body.desk-mode .topbar,
+    body.desk-mode .main-grid,
+    body.desk-mode .ticker {
+      display: none;
+    }
+
+    body.desk-mode .container {
+      min-height: 100vh;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    body.desk-mode .hero {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: clamp(24px, 6vw, 56px);
+    }
+
+    .exit-desk {
+      display: none;
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+    }
+
+    body.desk-mode .exit-desk {
+      display: inline-flex;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .top-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .countdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .exam-checks {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="btn exit-desk" id="exitDeskBtn" type="button">Exit Desk Mode</button>
+
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <h1>GSEB HSC Science 2027 — Mission Board</h1>
+        <span>PCM • Gujarati Medium • Computer Studies (IST)</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="resetTargetBtn" type="button">Next Exam</button>
+        <button class="btn btn-primary" id="deskModeBtn" type="button">Desk Clock Mode</button>
+      </div>
+    </header>
+
+    <!-- Awareness Ticker -->
+    <div class="ticker" role="status" aria-live="polite">
+      <span class="ticker-dot" aria-hidden="true"></span>
+      <span id="tickerText">Physics pachi Chemistry mate khali 1 j divas no gap che — Chemistry aatyr thi j pakku karo!</span>
+    </div>
+
+    <!-- Hero Countdown -->
+    <section class="hero" aria-label="Board Exam Countdown">
+      <div class="hero-badge" id="heroBadge">NEXT UPCOMING PAPER</div>
+      <h2 class="hero-title" id="heroSubject">Physics (054)</h2>
+      <p class="hero-sub" id="heroSchedule">Tue, 2 Mar 2027 • 3:00 PM – 6:30 PM IST</p>
+
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="time-num" id="cdDays">00</div>
+          <div class="time-label">Days</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="cdHours">00</div>
+          <div class="time-label">Hours</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="cdMins">00</div>
+          <div class="time-label">Minutes</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="cdSecs">00</div>
+          <div class="time-label">Seconds</div>
+        </div>
+      </div>
+
+      <div class="hero-meta">
+        <span>Total Hours Left: <strong id="totalHours">0</strong> hrs</span>
+        <span>IST Now: <strong id="liveIstClock">--:--:--</strong></span>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Grid -->
+    <main class="main-grid">
+      <!-- Timetable & Gap Radar -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Exam Timetable & Gap Radar</h2>
+          <span class="pill pill-info">Tap paper to preview timer</span>
+        </div>
+        <div class="exam-list" id="examList"></div>
+      </section>
+
+      <!-- Side Column: Readiness + Focus Timer -->
+      <aside class="side-col">
+        <!-- Overall Readiness -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Board Readiness</h2>
+            <span class="pill pill-ok" id="readinessBadge">0% Ready</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-row">
+              <span>Completed Milestones</span>
+              <strong id="readinessCount">0 / 15</strong>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="readinessFill"></div>
+            </div>
+          </div>
+          <div class="note-box">
+            <strong>Gap Strategy:</strong> Chemistry (Mar 4) ane Computer (Mar 18) mate khali <strong>1-day gap</strong> che. Maths (Mar 12) ma 7 divas malse, etle Physics & Chemistry par pehla focus rakho.
+          </div>
+        </section>
+
+        <!-- Study Focus Timer -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Study Focus Timer</h2>
+            <span class="pill pill-warn" id="pomoStatus">Ready</span>
+          </div>
+
+          <div class="pomo-modes">
+            <button class="btn selected" data-min="25" type="button">25m</button>
+            <button class="btn" data-min="50" type="button">50m</button>
+            <button class="btn" data-min="5" type="button">5m Break</button>
+          </div>
+
+          <div class="pomo-display" id="pomoDisplay">25:00</div>
+
+          <div class="pomo-controls">
+            <button class="btn btn-primary" id="pomoStartBtn" type="button">Start</button>
+            <button class="btn" id="pomoPauseBtn" type="button">Pause</button>
+            <button class="btn" id="pomoResetBtn" type="button">Reset</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // GSEB HSC Science 2027 — PCM + Gujarati Medium + Computer Studies
+      const EXAMS = [
+        {
+          id: "phy",
+          name: "Physics (054)",
+          dateText: "Tue, 2 Mar 2027 • 3:00 PM – 6:30 PM IST",
+          iso: "2027-03-02T15:00:00+05:30",
+          gapLabel: "First Paper",
+          gapType: "info"
+        },
+        {
+          id: "chem",
+          name: "Chemistry (052)",
+          dateText: "Thu, 4 Mar 2027 • 3:00 PM – 6:30 PM IST",
+          iso: "2027-03-04T15:00:00+05:30",
+          gapLabel: "1-Day Gap (Tight!)",
+          gapType: "danger"
+        },
+        {
+          id: "math",
+          name: "Mathematics (050)",
+          dateText: "Fri, 12 Mar 2027 • 3:00 PM – 6:30 PM IST",
+          iso: "2027-03-12T15:00:00+05:30",
+          gapLabel: "7-Day Gap",
+          gapType: "ok"
+        },
+        {
+          id: "eng",
+          name: "English – Second Language (013)",
+          dateText: "Tue, 16 Mar 2027 • 3:00 PM – 6:30 PM IST",
+          iso: "2027-03-16T15:00:00+05:30",
+          gapLabel: "3-Day Gap",
+          gapType: "warn"
+        },
+        {
+          id: "comp",
+          name: "Computer Studies Theory (331)",
+          dateText: "Thu, 18 Mar 2027 • 3:00 PM – 5:15 PM IST",
+          iso: "2027-03-18T15:00:00+05:30",
+          gapLabel: "1-Day Gap (Tight!)",
+          gapType: "danger"
+        }
+      ];
+
+      const AWARENESS_LINES = [
+        "Physics (Mar 2) pachi Chemistry (Mar 4) mate khali 1 j divas che — organic & numericals aatyr thi strong rakho!",
+        "Computer Studies (331) scoring subject che, pan English pachi khali 1 j divas no gap che — MCQs weekend ma finish karo.",
+        "Daily 1 board paper ya 25 MCQs solve karsho to March ma zero panic rehse.",
+        "Maths mate 7 divas no gap malse, etle haal Physics ane Chemistry ni derivation + formulas par vadhare dhyan aapo.",
+        "Timer chalu che — aaje 1 topic complete karyo ke nahi? Chalo 25 minute no focus session start karo!"
+      ];
+
+      const STORAGE_KEY = "gseb_2027_readiness_v1";
+      let readiness = loadReadiness();
+      let selectedExamId = null;
+
+      // DOM refs
+      const examListEl = document.getElementById("examList");
+      const heroBadge = document.getElementById("heroBadge");
+      const heroSubject = document.getElementById("heroSubject");
+      const heroSchedule = document.getElementById("heroSchedule");
+      const cdDays = document.getElementById("cdDays");
+      const cdHours = document.getElementById("cdHours");
+      const cdMins = document.getElementById("cdMins");
+      const cdSecs = document.getElementById("cdSecs");
+      const totalHoursEl = document.getElementById("totalHours");
+      const liveIstClock = document.getElementById("liveIstClock");
+      const tickerText = document.getElementById("tickerText");
+      const readinessBadge = document.getElementById("readinessBadge");
+      const readinessCount = document.getElementById("readinessCount");
+      const readinessFill = document.getElementById("readinessFill");
+
+      function loadReadiness() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveReadiness() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(readiness));
+        } catch {}
+      }
+
+      function getNextUpcomingExam() {
+        const now = Date.now();
+        return EXAMS.find(e => new Date(e.iso).getTime() > now) || EXAMS[EXAMS.length - 1];
+      }
+
+      function getActiveExam() {
+        if (selectedExamId) {
+          const found = EXAMS.find(e => e.id === selectedExamId);
+          if (found) return found;
+        }
+        return getNextUpcomingExam();
+      }
+
+      function renderExams() {
+        const now = Date.now();
+        const active = getActiveExam();
+        examListEl.innerHTML = "";
+
+        EXAMS.forEach(exam => {
+          const examTime = new Date(exam.iso).getTime();
+          const isPast = examTime <= now;
+          const isActive = active.id === exam.id;
+          const state = readiness[exam.id] || { syllabus: false, pyq: false, revision: false };
+
+          const card = document.createElement("div");
+          card.className = `exam-card${isActive ? " active" : ""}${isPast ? " done" : ""}`;
+          card.innerHTML = `
+            <div class="exam-top">
+              <div>
+                <div class="exam-name">${exam.name}</div>
+                <div class="exam-date">${exam.dateText}</div>
+              </div>
+              <span class="pill pill-${isPast ? "ok" : exam.gapType}">
+                ${isPast ? "Completed" : exam.gapLabel}
+              </span>
+            </div>
+            <div class="exam-checks">
+              <label class="check-chip">
+                <input type="checkbox" data-id="${exam.id}" data-field="syllabus" ${state.syllabus ? "checked" : ""}>
+                Syllabus Done
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" data-id="${exam.id}" data-field="pyq" ${state.pyq ? "checked" : ""}>
+                Board PYQs
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" data-id="${exam.id}" data-field="revision" ${state.revision ? "checked" : ""}>
+                Revision Ready
+              </label>
+            </div>
+          `;
+
+          card.addEventListener("click", (e) => {
+            if (e.target.closest(".check-chip")) return;
+            selectedExamId = exam.id;
+            renderExams();
+            updateCountdown();
+          });
+
+          card.querySelectorAll("input[type='checkbox']").forEach(cb => {
+            cb.addEventListener("change", (e) => {
+              const id = e.target.dataset.id;
+              const field = e.target.dataset.field;
+              if (!readiness[id]) readiness[id] = { syllabus: false, pyq: false, revision: false };
+              readiness[id][field] = e.target.checked;
+              saveReadiness();
+              updateReadinessUI();
+            });
+          });
+
+          examListEl.appendChild(card);
+        });
+      }
+
+      function updateReadinessUI() {
+        const total = EXAMS.length * 3;
+        let done = 0;
+        EXAMS.forEach(exam => {
+          const s = readiness[exam.id];
+          if (s) {
+            if (s.syllabus) done++;
+            if (s.pyq) done++;
+            if (s.revision) done++;
+          }
+        });
+        const pct = Math.round((done / total) * 100);
+        readinessBadge.textContent = `${pct}% Ready`;
+        readinessCount.textContent = `${done} / ${total}`;
+        readinessFill.style.width = `${pct}%`;
+      }
+
+      function pad(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function updateCountdown() {
+        const now = new Date();
+        const exam = getActiveExam();
+        const nextExam = getNextUpcomingExam();
+        const target = new Date(exam.iso).getTime();
+        const diff = target - now.getTime();
+
+        heroSubject.textContent = exam.name;
+        heroSchedule.textContent = exam.dateText;
+        heroBadge.textContent = exam.id === nextExam.id ? "NEXT UPCOMING PAPER" : "SELECTED PAPER PREVIEW";
+
+        // IST Live Clock
+        liveIstClock.textContent = now.toLocaleTimeString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
+
+        if (diff <= 0) {
+          cdDays.textContent = "00";
+          cdHours.textContent = "00";
+          cdMins.textContent = "00";
+          cdSecs.textContent = "00";
+          totalHoursEl.textContent = "0";
+          return;
+        }
+
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+
+        cdDays.textContent = days;
+        cdHours.textContent = pad(hours);
+        cdMins.textContent = pad(mins);
+        cdSecs.textContent = pad(secs);
+        totalHoursEl.textContent = Math.floor(diff / 3600000).toLocaleString("en-IN");
+      }
+
+      // Ticker rotation
+      let tickerIdx = 0;
+      setInterval(() => {
+        tickerIdx = (tickerIdx + 1) % AWARENESS_LINES.length;
+        tickerText.textContent = AWARENESS_LINES[tickerIdx];
+      }, 7000);
+
+      // Reset to next upcoming exam
+      document.getElementById("resetTargetBtn").addEventListener("click", () => {
+        selectedExamId = null;
+        renderExams();
+        updateCountdown();
+      });
+
+      // Desk Clock Mode
+      const deskModeBtn = document.getElementById("deskModeBtn");
+      const exitDeskBtn = document.getElementById("exitDeskBtn");
+
+      deskModeBtn.addEventListener("click", () => {
+        document.body.classList.add("desk-mode");
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      });
+
+      exitDeskBtn.addEventListener("click", () => {
+        document.body.classList.remove("desk-mode");
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      document.addEventListener("fullscreenchange", () => {
+        if (!document.fullscreenElement) {
+          document.body.classList.remove("desk-mode");
+        }
+      });
+
+      // Pomodoro Study Timer with Web Audio Chime
+      let pomoDuration = 25 * 60;
+      let pomoRemaining = pomoDuration;
+      let pomoInterval = null;
+
+      const pomoDisplay = document.getElementById("pomoDisplay");
+      const pomoStatus = document.getElementById("pomoStatus");
+      const modeButtons = document.querySelectorAll(".pomo-modes .btn");
+
+      function playChime() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(660, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.7);
+        } catch {}
+      }
+
+      function renderPomo() {
+        const m = Math.floor(pomoRemaining / 60);
+        const s = pomoRemaining % 60;
+        pomoDisplay.textContent = `${pad(m)}:${pad(s)}`;
+      }
+
+      modeButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+          modeButtons.forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          pomoDuration = Number(btn.dataset.min) * 60;
+          pomoRemaining = pomoDuration;
+          pomoStatus.textContent = "Ready";
+          renderPomo();
+        });
+      });
+
+      document.getElementById("pomoStartBtn").addEventListener("click", () => {
+        if (pomoInterval) return;
+        pomoStatus.textContent = "Focusing";
+        pomoInterval = setInterval(() => {
+          if (pomoRemaining > 0) {
+            pomoRemaining--;
+            renderPomo();
+          } else {
+            clearInterval(pomoInterval);
+            pomoInterval = null;
+            pomoStatus.textContent = "Done!";
+            playChime();
+          }
+        }, 1000);
+      });
+
+      document.getElementById("pomoPauseBtn").addEventListener("click", () => {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        pomoStatus.textContent = "Paused";
+      });
+
+      document.getElementById("pomoResetBtn").addEventListener("click", () => {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        pomoRemaining = pomoDuration;
+        pomoStatus.textContent = "Ready";
+        renderPomo();
+      });
+
+      // Init
+      renderExams();
+      updateReadinessUI();
+      updateCountdown();
+      renderPomo();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
